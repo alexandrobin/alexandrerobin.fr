@@ -11,10 +11,11 @@ const distDir = path.join(__dirname, 'dist', 'article');
 // Parse frontmatter from markdown
 function parseFrontmatter(content) {
     const match = content.match(/^---\n([\s\S]*?)\n---/);
-    if (!match) return {};
+    if (!match) throw new Error("Missing article frontmatter");
     
     const frontmatter = match[1];
     const titleMatch = frontmatter.match(/title:\s*(.+)/);
+    if (!titleMatch) throw new Error("Missing article title");
     const excerptMatch = frontmatter.match(/excerpt:\s*(.+)/);
     const dateMatch = frontmatter.match(/date:\s*(.+)/);
     const imageMatch = frontmatter.match(/image:\s*(.+)/);
@@ -188,4 +189,4 @@ async function generateMetaPages() {
     console.log('Done!');
 }
 
-generateMetaPages().catch(console.error);
+await generateMetaPages();

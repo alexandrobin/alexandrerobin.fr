@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# [Alexandre Robin](https://alexandrerobin.fr)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio et articles techniques en anglais, construits avec React 19, TypeScript et Vite.
 
-Currently, two official plugins are available:
+## Développement
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Utiliser Node.js 24 et npm. Avec nvm, lancer `nvm use` à la racine du dépôt.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Ouvrir l’URL affichée par Vite. Les textes de présentation se trouvent dans
+`src/components/Hero.tsx`, le parcours dans `Experiences.tsx` et les liens
+dans `Footer.tsx`. La page d’accueil est assemblée dans `src/App.tsx`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Publier un article
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Créer `src/articles/mon-article.md`. Le nom du fichier détermine l’URL
+`/article/mon-article/`. Garder les noms des articles existants pour conserver leurs liens.
+Commencer à la première ligne avec cet en-tête, sans les délimiteurs de bloc de code.
+
+```markdown
+---
+title: My article
+date: 2026-01-15
+excerpt: A short description for the homepage and social previews.
+---
+
+# My article
+
+![Description](/assets/illustration.png)
 ```
+
+Mettre les images dans `public/assets/`. La liste se met à jour automatiquement.
+Les liens chargent la page HTML de chaque article pour conserver ses métadonnées.
+Vérifier celles-ci sur la version compilée, car le serveur de développement
+sert le HTML commun.
+
+## Vérification et déploiement
+
+```sh
+npm run lint
+npm run build
+npm test
+npm audit
+npm run preview
+```
+
+Le build vérifie les types, compile le site et lance `generate-meta.js`.
+Les tests lisent le résultat dans `dist/`. Vérifier aussi la navigation depuis
+l’accueil, le chargement direct d’un article et le retour à l’accueil.
+
+GitHub Actions vérifie les pull requests vers `main`. Un push sur `main`
+ou un lancement manuel depuis cette branche publie `dist/` sur GitHub Pages.
+Ne pas modifier `dist/` à la main. Suivre le déploiement dans l’onglet Actions.

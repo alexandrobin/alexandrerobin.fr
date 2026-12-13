@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router'
 
 interface Article {
     id: string;
@@ -7,6 +6,20 @@ interface Article {
     title: string;
     date: string;
     excerpt: string;
+}
+
+const extractMetadata = (content: string) => {
+    const match = content.match(/^---\s*([\s\S]*?)\s*---/m)
+    const metadata = { title: '', date: '', excerpt: '' }
+
+    if (match) {
+        const metaContent = match[1]
+        metadata.title = metaContent.match(/title:\s*(.+?)(?:\r?\n|$)/)?.[1]?.trim() || ''
+        metadata.date = metaContent.match(/date:\s*(.+?)(?:\r?\n|$)/)?.[1]?.trim() || ''
+        metadata.excerpt = metaContent.match(/excerpt:\s*(.+?)(?:\r?\n|$)/)?.[1]?.trim() || ''
+    }
+
+    return metadata
 }
 
 function Articles() {
@@ -43,20 +56,6 @@ function Articles() {
         fetchArticles()
     }, [])
 
-    const extractMetadata = (content: string) => {
-        const match = content.match(/^---\s*([\s\S]*?)\s*---/m)
-        const metadata = { title: '', date: '', excerpt: '' }
-
-        if (match) {
-            const metaContent = match[1]
-            metadata.title = metaContent.match(/title:\s*(.+?)(?:\r?\n|$)/)?.[1]?.trim() || ''
-            metadata.date = metaContent.match(/date:\s*(.+?)(?:\r?\n|$)/)?.[1]?.trim() || ''
-            metadata.excerpt = metaContent.match(/excerpt:\s*(.+?)(?:\r?\n|$)/)?.[1]?.trim() || ''
-        }
-
-        return metadata
-    }
-
     if (loading) return <section className="articles"><p>Loading articles...</p></section>
 
     return (
@@ -65,9 +64,9 @@ function Articles() {
             <div className="articles-grid">
                 {articles.map(article => (
                     <div className="article-card" key={article.id}>
-                    <Link key={article.id} to={`/article/${article.slug}`}>
+                    <a href={`/article/${article.slug}/`}>
                         <h3>{article.title}</h3>
-                     </Link>
+                     </a>
                         <p className="article-date">{new Date(article.date).toLocaleDateString()}</p>
                         <p className="article-excerpt">{article.excerpt}</p>
                     </div>
