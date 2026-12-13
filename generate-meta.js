@@ -10,11 +10,12 @@ const distDir = path.join(__dirname, 'dist', 'article');
 
 // Parse frontmatter from markdown
 function parseFrontmatter(content) {
-    const match = content.match(/^---\n([\s\S]*?)\n---/);
-    if (!match) return {};
+    const match = content.replaceAll('\r\n', '\n').match(/^---\n([\s\S]*?)\n---/);
+    if (!match) throw new Error("Missing article frontmatter");
     
     const frontmatter = match[1];
     const titleMatch = frontmatter.match(/title:\s*(.+)/);
+    if (!titleMatch) throw new Error("Missing article title");
     const excerptMatch = frontmatter.match(/excerpt:\s*(.+)/);
     const dateMatch = frontmatter.match(/date:\s*(.+)/);
     const imageMatch = frontmatter.match(/image:\s*(.+)/);
@@ -27,8 +28,12 @@ function parseFrontmatter(content) {
     };
 }
 
+function escapeHTML(value) {
+    return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
 // Generate HTML with meta tags
-function generateHTML(slug, metadata) {
+function generateHTML(slug, metadata, mainJs, mainCss) {
     const articleUrl = `https://alexandrerobin.fr/article/${slug}`;
     // Use article-specific image if available, otherwise use default
     const imageUrl = metadata.image || 'https://alexandrerobin.fr/assets/website_main.png';
@@ -62,32 +67,32 @@ function generateHTML(slug, metadata) {
     <meta charset="UTF-8" />
     <link rel="icon" type="image/ico" href="/favicon_io/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>${metadata.title} - Alexandre Robin</title>
-    <meta name="description" content="${metadata.excerpt || metadata.title}" />
+    <title>${escapeHTML(metadata.title)} - Alexandre Robin</title>
+    <meta name="description" content="${escapeHTML(metadata.excerpt || metadata.title)}" />
     <link rel="canonical" href="${articleUrl}" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="article" />
     <meta property="og:url" content="${articleUrl}" />
-    <meta property="og:title" content="${metadata.title}" />
-    <meta property="og:description" content="${metadata.excerpt || metadata.title}" />
-    <meta property="og:image" content="${imageUrl}" />
-    ${metadata.date ? `<meta property="article:published_time" content="${metadata.date}" />` : ''}
+    <meta property="og:title" content="${escapeHTML(metadata.title)}" />
+    <meta property="og:description" content="${escapeHTML(metadata.excerpt || metadata.title)}" />
+    <meta property="og:image" content="${escapeHTML(imageUrl)}" />
+    ${metadata.date ? `<meta property="article:published_time" content="${escapeHTML(metadata.date)}" />` : ''}
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="${articleUrl}" />
-    <meta property="twitter:title" content="${metadata.title}" />
-    <meta property="twitter:description" content="${metadata.excerpt || metadata.title}" />
-    <meta property="twitter:image" content="${imageUrl}" />
+    <meta property="twitter:title" content="${escapeHTML(metadata.title)}" />
+    <meta property="twitter:description" content="${escapeHTML(metadata.excerpt || metadata.title)}" />
+    <meta property="twitter:image" content="${escapeHTML(imageUrl)}" />
     
     <!-- Structured Data -->
     <script type="application/ld+json">
-    ${JSON.stringify(structuredData, null, 2)}
+    ${JSON.stringify(structuredData, null, 2).replaceAll('<', '\\u003c')}
     </script>
     
-    <script type="module" crossorigin src="/assets/index.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index.css">
+    <script type="module" crossorigin src="/assets/${mainJs}"></script>
+    <link rel="stylesheet" crossorigin href="/assets/${mainCss}">
   </head>
   <body>
     <div id="root"></div>
@@ -142,15 +147,8 @@ async function generateMetaPages() {
     
     console.log(`Found assets: ${mainJs}, ${mainCss}`);
     
-    // Update the generateHTML function to use actual filenames
-    const originalGenerateHTML = generateHTML;
-    generateHTML = function(slug, metadata) {
-        const html = originalGenerateHTML(slug, metadata);
-        return html
-            .replace('/assets/index.js', `/assets/${mainJs}`)
-            .replace('/assets/index.css', `/assets/${mainCss}`);
-    };
-    
+    if (!mainJs || !mainCss) throw new Error('Missing built entry assets');
+
     // Read all markdown files
     const files = fs.readdirSync(articlesDir).filter(f => f.endsWith('.md'));
     
@@ -173,7 +171,7 @@ async function generateMetaPages() {
         }
         
         // Write index.html
-        const html = generateHTML(slug, metadata);
+        const html = generateHTML(slug, metadata, mainJs, mainCss);
         fs.writeFileSync(path.join(articleDir, 'index.html'), html);
         
         console.log(`✓ Generated ${slug}/index.html`);
@@ -188,4 +186,4 @@ async function generateMetaPages() {
     console.log('Done!');
 }
 
-generateMetaPages().catch(console.error);
+await generateMetaPages();
