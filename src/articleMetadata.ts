@@ -15,5 +15,5 @@ export function readArticleMetadata(content: string) {
     if (!title) throw new Error('Missing article title')
     const topics: unknown = JSON.parse(fields.get('topics') || '[]')
     if (!Array.isArray(topics) || !topics.every(tag => typeof tag === 'string')) throw new Error('Invalid topics')
-    return { title, excerpt: scalar('excerpt'), date: scalar('date'), image: scalar('image'), topics }
+    return { title, status: scalar('status'), updated: scalar('updated'), excerpt: scalar('excerpt'), date: scalar('date'), image: scalar('image'), topics }
 }

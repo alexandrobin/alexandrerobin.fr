@@ -1,4 +1,6 @@
 ---
+status: published
+topics: ["Data collection"]
 title: How I Scraped 7000 Articles From a Newspaper Website Using Node
 date: 2017-12-20
 image: https://alexandrerobin.fr/assets/7000articles_main.jpeg

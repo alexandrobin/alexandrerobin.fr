@@ -1,4 +1,6 @@
 ---
+status: published
+topics: ["Building products"]
 title: How I built an HR Slack Bot with Node and Botkit
 date: 2018-09-18
 image: https://alexandrerobin.fr/assets/hrbot_main.jpeg

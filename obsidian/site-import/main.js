@@ -15,7 +15,7 @@ async function generate(app, note) {
     const info = getFrontMatterInfo(source);
     const data = parseYaml(info.frontmatter) || {};
     const slug = data.path;
-    if (!['draft', 'published'].includes(data.status)) throw new Error('Statut attendu : draft ou published.');
+    if (data.status !== 'published') throw new Error('Seules les notes published sont exportées.');
     if (typeof slug !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(slug)) {
         throw new Error('path doit être un nom sans extension : lettres, chiffres, tirets ou underscores.');
     }
@@ -47,7 +47,7 @@ async function generate(app, note) {
         files.set(name, bytes);
         return origin + '/assets/posts/' + name;
     }
-    const meta = { title: data.title, date, excerpt: data.excerpt };
+    const meta = { status: 'published', title: data.title, date, excerpt: data.excerpt };
     if (data.image) meta.image = await imageUrl(String(data.image).replace(/^!?\[\[(.*?)\]\]$/, '$1'));
     if (data.topics?.length) {
         const topics = Array.isArray(data.topics) ? data.topics : [data.topics];

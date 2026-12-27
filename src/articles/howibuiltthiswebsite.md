@@ -1,4 +1,6 @@
 ---
+status: published
+topics: ["Building products"]
 title: How I Built My Personal Website with React, Vite, and TypeScript
 date: 2025-12-26
 excerpt: I walk through the architecture, frameworks, languages, and GitHub Workflows I used to create my personal portfolio website.

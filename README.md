@@ -1,94 +1,30 @@
-# [Alexandre Robin](https://alexandrerobin.fr)
+# AlexandreRobin.fr
 
-Portfolio et articles techniques en anglais, construits avec React 19, TypeScript et Vite.
+Portfolio éditorial en anglais : React, TypeScript, Vite et GitHub Pages. L’accueil privilégie le rôle actuel et les articles sélectionnés. Les contenus de présentation sont dans src/pages ; les publications dans src/articles. Aucune mesure d’audience n’est installée.
 
-## Développement
+## Préparer une publication
 
-Utiliser Node.js 24 et npm. Avec nvm, lancer `nvm use` à la racine du dépôt.
+Garder les brouillons et leurs médias hors de ce dépôt public. Seul un texte relu et approuvé entre dans une collection. Le build refuse une collection contenant un fichier sans statut published. Le nom du fichier est le slug : conserver son orthographe et sa casse après publication.
 
-```sh
-npm ci
-npm run dev
-```
+    ---
+    status: published
+    title: An article title
+    excerpt: A short description.
+    date: 2026-12-27
+    topics: ["Building products"]
+    ---
+    # An article title
 
-Ouvrir l’URL affichée par Vite. Les textes de présentation se trouvent dans
-`src/components/Hero.tsx`, le parcours dans `Experiences.tsx` et les liens
-dans `Footer.tsx`. La page d’accueil est assemblée dans `src/App.tsx`.
+Les propriétés image et updated sont facultatives. Les ressources déjà approuvées peuvent aller dans public/assets. Utiliser uniquement des liens et médias publics. Les articles restent accessibles par /article/<slug>/ via de vrais liens HTML ; Insights est un index, pas un remplacement de ces URL.
 
-## Publier un article
+Les futures études utilisent src/work et les expériences src/lab, avec le même en-tête. Créer le dossier lors de la première publication. Documenter contributions et résultats vérifiés pour Work ; pour Lab, indiquer dans le texte le stade réel, les limites et la pièce observable. Tant que la collection est vide, pas de lien, de page publique ni d’entrée de sitemap. L’archive CodePen figure uniquement au bas du Lab actif.
 
-Créer `src/articles/mon-article.md`. Le nom du fichier détermine l’URL
-`/article/mon-article/`. Garder les noms des articles existants pour conserver leurs liens.
-Commencer à la première ligne avec cet en-tête, sans les délimiteurs de bloc de code.
+## Import Obsidian (Mac)
 
-```markdown
----
-title: My article
-date: 2026-01-15
-excerpt: A short description for the homepage and social previews.
----
+Copier les deux fichiers de obsidian/site-import dans le dossier .obsidian/plugins/site-import du coffre puis recharger Obsidian et activer le module. Depuis une note dans Posts, utiliser « Importer la note active ». Propriétés requises : status: published, path (slug), title, excerpt, published (date AAAA-MM-JJ). La commande conserve le statut publié, copie la note et ses images dans la copie locale habituelle du dépôt et ne crée aucun commit. Une note draft ou idea reste dans le coffre ; changer une note publique en brouillon ne retire pas sa version déjà publiée. Relire le diff avant commit.
 
-# My article
+## Développement et livraison
 
-![Description](/assets/illustration.png)
-```
+Utiliser Node 24, npm ci puis npm run dev. Redémarrer le serveur de développement après modification des métadonnées. Pour vérifier le résultat effectivement déployable : npm run lint, npm run build, npm test, npm audit puis npm run preview. Tester en accès direct, avec le bouton retour et dans les deux thèmes. Le build génère les pages HTML avec leurs métadonnées, le sitemap et le flux /feed.xml.
 
-Mettre les images dans `public/assets/`. La liste se met à jour automatiquement.
-Les liens chargent la page HTML de chaque article pour conserver ses métadonnées.
-Vérifier celles-ci sur la version compilée, car le serveur de développement
-sert le HTML commun.
-
-## Vérification et déploiement
-
-```sh
-npm run lint
-npm run build
-npm test
-npm audit
-npm run preview
-```
-
-Le build vérifie les types, compile le site et lance `generate-meta.js`.
-Les tests lisent le résultat dans `dist/`. Vérifier aussi la navigation depuis
-l’accueil, le chargement direct d’un article et le retour à l’accueil.
-
-GitHub Actions vérifie les pull requests vers `main`. Un push sur `main`
-ou un lancement manuel depuis cette branche publie `dist/` sur GitHub Pages.
-Ne pas modifier `dist/` à la main. Suivre le déploiement dans l’onglet Actions.
-
-### Importer une note Obsidian (Mac)
-
-Le module local [site-import](./obsidian/site-import) ajoute la commande **Importer la note active**.
-Pour installer ou mettre à jour le module, depuis la racine du dépôt :
-
-```sh
-plugin="$HOME/Documents/Obsidian Vault/.obsidian/plugins/site-import"
-mkdir -p "$plugin"
-cp obsidian/site-import/{main.js,manifest.json} "$plugin/"
-```
-
-Recharge Obsidian puis active **Importer sur alexandrerobin.fr** dans les extensions communautaires.
-Ouvre une note Markdown dans Posts, puis lance la commande depuis la palette.
-Exemple de propriétés :
-
-```yaml
----
-title: "Writing with Obsidian"
-excerpt: "How I prepare an article for my website."
-path: writing-with-obsidian
-status: draft
-published: 2026-12-27
-topics: [Obsidian, Markdown]
-image: "[[cover.png]]"
----
-```
-
-Le champ published est la date éditoriale (AAAA-MM-JJ), pas un déclencheur.
-Les statuts draft et published permettent l’import ; idea est ignoré avec un message.
-Les champs categories, author, created, status et url ne sont pas exportés.
-Si url est renseigné, il doit correspondre au path (casse comprise).
-L’image de couverture accepte une URL HTTP(S), un chemin /assets/ du site ou une image du coffre.
-Les images intégrées sont copiées au besoin. Les liens ordinaires doivent déjà être des liens publics.
-Relancer la commande remplace le Markdown local de même path ; édite donc la source dans Obsidian.
-L’import ne crée pas de commit et ne modifie ni le statut ni l’URL de la note.
-La publication reste une étape Git distincte.
+Ouvrir une PR vers main. Attendre la CI et l’accord d’Alexandre avant fusion : le push sur main déclenche la publication Pages.
