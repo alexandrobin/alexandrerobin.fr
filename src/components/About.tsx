@@ -3,29 +3,8 @@ import ReactMarkdown from "react-markdown";
 import source from "../pages/about.md?raw";
 import "./About.css";
 
-const [intro, ...sections] = source.replaceAll("\r\n", "\n").split(/^## /m);
-const employers = sections
-  .filter((section) => section.includes("\n### "))
-  .map((section) => {
-    const [name, ...chapters] = section.split(/^### /m);
-    const roles = chapters.map((chapter) => {
-      const [title, metadata, ...body] = chapter.split("\n");
-      const [period, position, id] = metadata.split(" | ");
-      return { title, period, position, id, body: body.join("\n") };
-    });
-    return { name: name.trim(), roles };
-  });
-const roles = employers.flatMap((company) => company.roles);
-const extras = sections
-  .filter((section) => !section.includes("\n### "))
-  .map((section) => {
-    const [title, ...body] = section.split("\n");
-    return {
-      id: title.toLowerCase().replaceAll(" ", "-"),
-      title,
-      body: body.join("\n"),
-    };
-  });
+import { parseAbout } from "../parseAbout";
+const { intro, employers, roles, extras } = parseAbout(source);
 const links = [{ id: "experience", title: "Experience" }, ...extras];
 
 export default function About() {
@@ -86,6 +65,9 @@ export default function About() {
               {link.title}
             </a>
           ))}
+          <a className="download" href="/Alexandre-Robin-CV.pdf" download>
+            Download CV (PDF)
+          </a>
           <a href="https://www.linkedin.com/in/robinalexandre/">LinkedIn ↗</a>
         </nav>
         <div>

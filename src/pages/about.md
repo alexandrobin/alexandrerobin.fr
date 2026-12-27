@@ -5,9 +5,9 @@ I’m Alexandre Robin, Associate Producer at Ubisoft Paris. My path into game pr
 ### Producing video games
 Sep 2022 – Present | Associate Producer · Ubisoft Paris | production
 
-For the past two years, I’ve been working on an unannounced production.
+I’ve worked in game production at Ubisoft Paris since September 2022. I led production on *Just Dance VR: Welcome to Dancity* for Meta Quest, coordinating milestones and delivery with Ubisoft teams and an external studio. On *Just Dance 2024* and *2025*, I contributed to roadmap planning and feature delivery.
 
-I led production on *Just Dance VR: Welcome to Dancity* for Meta Quest, coordinating milestones and delivery with Ubisoft teams and an external studio. On *Just Dance 2024* and *2025*, I contributed to roadmap planning and feature delivery.
+For the past two years, I’ve been working on an unannounced production.
 
 ### Shaping technology strategy
 Feb 2020 – Sep 2022 | Tech Community Team Lead | strategy

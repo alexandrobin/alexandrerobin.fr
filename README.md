@@ -28,3 +28,7 @@ Copier les deux fichiers de obsidian/site-import dans le dossier .obsidian/plugi
 Utiliser Node 24, npm ci puis npm run dev. Redémarrer le serveur de développement après modification des métadonnées. Pour vérifier le résultat effectivement déployable : npm run lint, npm run build, npm test, npm audit puis npm run preview. Tester en accès direct, avec le bouton retour et dans les deux thèmes. Le build génère les pages HTML avec leurs métadonnées, le sitemap et le flux /feed.xml.
 
 Ouvrir une PR vers main. Attendre la CI et l’accord d’Alexandre avant fusion : le push sur main déclenche la publication Pages.
+
+## CV en une page
+
+Le lien Download CV (PDF) reprend les expériences, la formation et les liens d’articles de src/pages/about.md. Le PDF est généré au démarrage de npm run dev et à chaque build. Relancer le serveur après modification pour actualiser le PDF local. Le build refuse une seconde page A4. Ne pas ajouter de CV privé dans public.
