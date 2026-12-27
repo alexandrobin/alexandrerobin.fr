@@ -1,201 +1,202 @@
 #root {
-  max-width: 70%;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  max-width: 92rem;
+  padding: 0 clamp(1.25rem, 5vw, 5rem);
+  margin: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
-
-
-.card {
-  padding: 2em;
+header,
+footer,
+nav,
+footer div {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
 }
-
-.contact-button {
-  margin: 1em;
-  padding: 0.75em 1.5em;
-  font-size: 1em;
-  color: white;
-  background-color: #0073b1; /* LinkedIn blue */
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
+header,
+footer {
+  justify-content: space-between;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--rule);
 }
-
-.articles-grid {
+header {
+  position: relative;
+}
+header a,
+footer a {
+  text-decoration: none;
+}
+nav a {
+  color: var(--ink);
+  font-size: 1.25rem;
+}
+nav button {
+  font-size: 1.8rem;
+}
+.mark {
+  font-style: italic;
+  letter-spacing: -0.16em;
+  font-size: 3.1rem;
+  line-height: 1;
+}
+.menu {
+  display: none;
+}
+main {
+  flex: 1;
+  padding: clamp(2rem, 4vw, 4rem) 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 1rem;
+}
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+h1 {
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+.intro h1 {
+  font-size: clamp(4.5rem, 10vw, 10rem);
+}
+.role {
+  font-size: clamp(1.6rem, 3.2vw, 3rem);
+}
+.lede,
+.action {
+  font-size: clamp(1.35rem, 2.25vw, 2.2rem);
+  line-height: 1.35;
+}
+.lede {
+  max-width: 45ch;
+  margin: 2.2rem 0 1.4rem;
+}
+.selected {
+  margin-top: clamp(3rem, 7vw, 7rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 28% 1fr;
 }
-
-.article-card {
-  border: 1px solid lightgray;
-  border-radius: 8px;
-  padding: 1.5rem;
-  text-align: left;
-  transition: box-shadow 0.3s ease;
+.selected h2 {
+  font-style: italic;
 }
-
+.entries {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.entries li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.selected li:first-child {
+  padding-top: 0;
+}
+.entries a {
+  color: inherit;
+  text-decoration: none;
+  font-size: clamp(1.3rem, 2.5vw, 2.4rem);
+}
+.entries a:hover {
+  text-decoration: underline;
+}
+.entries p {
+  grid-column: 1/-1;
+  max-width: 65ch;
+  line-height: 1.5;
+}
+.entries time,
+small,
+label {
+  font:
+    0.9rem/1.5 system-ui,
+    sans-serif;
+}
+.entries small {
+  white-space: nowrap;
+}
+footer {
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
 .article {
-  padding: 2rem;
-  font-size: 1.2rem;
-  line-height: 1.6;
-  margin: 0 auto;
-  text-align: left;
+  max-width: 65ch;
+  margin: auto;
+  font-size: 1.18rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
-
-/* Ensure images in markdown never overflow the content width */
+.article h1 {
+  font-size: clamp(2.4rem, 5vw, 5rem);
+  margin: 1rem 0;
+}
 .article img {
   max-width: 100%;
   height: auto;
+}
+.article pre,
+.article table {
   display: block;
-  margin: 1rem auto; /* center and add breathing space */
-}
-
-/* Optional: keep figures tidy if used in markdown */
-.article figure {
-  margin: 1.5rem auto;
-}
-
-/* If images are wrapped in links, keep them responsive */
-.article a > img {
   max-width: 100%;
-  height: auto;
-}
-
-/* Markdown styling */
-.article .md-inline-code {
-  background-color: #f4f4f4;
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 0.9em;
-  display: inline; /* ensure inline spans never break onto their own line */
-}
-
-.article .md-codeblock {
-  background-color: #f6f8fa; /* Light default */
-  color: #24292e;
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
   overflow: auto;
-  margin: 1rem 0;
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
-
-.article .md-codeblock code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 0.95em;
-  white-space: pre;
-}
-
-/* Make sure SyntaxHighlighter blocks align visually with custom blocks */
-.article .md-codeblock,
-.article .token-line,
-.article pre:has(code) {
-  border: 0;
-}
-
-@media (prefers-color-scheme: light) {
-  .article .md-codeblock {
-    background-color: #f6f8fa; /* GitHub light */
-    color: #24292e;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
-  }
-  .article .md-inline-code {
-    background-color: #f6f8fa;
-    color: inherit;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .article .md-codeblock {
-    background-color: #0d1117; /* GitHub dark */
-    color: #c9d1d9;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  }
-  .article .md-inline-code {
-    background-color: #161b22; /* subtle dark chip */
-    color: #c9d1d9;
-  }
-}
-
 .article blockquote {
-  border-left: 4px solid #ccc;
+  margin: 1.5rem 0;
+  border-left: 2px solid var(--pine);
   padding-left: 1rem;
-  margin: 1rem 0;
-  color: #666;
-  font-style: italic;
 }
-
-.article .custom-blockquote {
-  border-left: 4px solid #0073b1; /* LinkedIn blue */
-  padding-left: 1rem;
-  margin: 1rem 0;
-  background-color: #f9f9f9;
-  padding: 1rem;
-  border-radius: 4px;
+.article h2,
+.article h3 {
+  margin-top: 2rem;
 }
-
-.experiences {
-  padding: 2rem;
-  text-align: left;
-}
-
-.experiences-content h2 {
-  font-size: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.experiences-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-}
-
-@media (max-width: 768px) {
-  .experiences-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 600px) {
+  .menu {
+    display: block;
+    color: var(--pine);
   }
-}
-
-.experience-block {
-  border: 1px solid lightgray;
-  border-radius: 8px;
-  padding: 1.5rem;
-  text-align: left;
-  transition: box-shadow 0.3s ease;
-  background-color: #f9f9f9;
-}
-
-@media (prefers-color-scheme: dark) {
-  .experience-block {
-    background-color: #333;
-    border-color: #555;
+  nav {
+    display: none;
   }
-}
-
-.experience-block:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-}
-
-@media (prefers-color-scheme: dark) {
-  .experience-block:hover {
-    box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+  nav[data-open="true"] {
+    display: flex;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 0.8rem;
+    z-index: 1;
   }
-}
-
-.experience-block h3 {
-  font-size: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.experience-block h4 {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-  color: #666;
-}
-
-.experience-block p {
-  line-height: 1.6;
+  .intro h1 {
+    max-width: 8ch;
+  }
+  .selected {
+    display: block;
+  }
+  .entries li {
+    gap: 0.4rem;
+  }
+  .selected h2 {
+    margin-bottom: 1.2rem;
+  }
+  footer,
+  footer div {
+    gap: 0.8rem;
+  }
+  footer a,
+  nav a {
+    padding: 0.75rem 0;
+  }
 }

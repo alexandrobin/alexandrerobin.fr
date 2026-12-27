@@ -1,68 +1,68 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+  --paper: #faf7f1;
+  --ink: #20221f;
+  --pine: #245740;
+  --rule: #98988e;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--paper);
 }
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #20211e;
+  --ink: #f4efe6;
+  --pine: #b3d5ab;
+  --rule: #787b71;
 }
-a:hover {
-  color: #535bf2;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #20211e;
+    --ink: #f4efe6;
+    --pine: #b3d5ab;
+    --rule: #787b71;
+  }
 }
-
+* {
+  box-sizing: border-box;
+}
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
 }
-
-h1 {
-  font-size: 2.5em;
-  line-height: 1.1;
+a {
+  color: var(--pine);
+  text-underline-offset: 0.2em;
 }
-
+a:hover {
+  text-decoration: underline;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+}
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+  border: 0;
   cursor: pointer;
-  transition: border-color 0.25s;
+  min-height: 44px;
 }
 button:hover {
-  border-color: #646cff;
+  color: var(--pine);
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 3px;
 }
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.skip {
+  position: absolute;
+  left: 1em;
+  top: -5em;
+  background: var(--paper);
+  padding: 1em;
+}
+.skip:focus {
+  top: 0;
+  z-index: 3;
 }
