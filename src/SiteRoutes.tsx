@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import { lazy, Suspense, useState } from "react";
 import App, { Collection } from "./App";
-import about from "./pages/about.md?raw";
+const About = lazy(() => import("./components/About"));
 
 const Reader = lazy(() => import("./components/Article"));
 const optional = ["work", "lab"].filter((kind) =>
@@ -62,7 +62,7 @@ export default function SiteRoutes() {
           <Routes>
             <Route path="/" element={<App />} />
             <Route path="/insights" element={<Collection kind="article" />} />
-            <Route path="/about" element={<Reader about={about} />} />
+            <Route path="/about" element={<About />} />
             {["article", ...optional].map((kind) => (
               <Route
                 key={kind}

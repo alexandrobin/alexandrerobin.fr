@@ -1,0 +1,165 @@
+.cv {
+  font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+  line-height: 1.5;
+}
+.cv-intro,
+.cv-layout {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  align-items: start;
+}
+.cv-intro {
+  align-items: center;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+}
+.cv-intro p {
+  font-size: clamp(1.35rem, 2.1vw, 2rem);
+  line-height: 1.3;
+  max-width: 49ch;
+  margin: 0;
+}
+.cv h1,
+.cv h2 {
+  font-style: italic;
+  margin: 0;
+}
+.cv h2 {
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin-bottom: 1rem;
+}
+.cv nav {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 0.45rem;
+  position: sticky;
+  top: 2rem;
+}
+.cv nav a {
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+.cv nav a:last-child {
+  margin-top: 2rem;
+}
+.cv nav a:hover,
+.cv nav [aria-current],
+.cv nav a:last-child {
+  color: var(--pine);
+  text-decoration: underline;
+}
+.cv section + section,
+#experience > div + div {
+  margin-top: 3rem;
+}
+.cv section,
+.chapter {
+  scroll-margin-top: 1.5rem;
+}
+.cv .expand {
+  float: right;
+  font: 1rem system-ui;
+  color: var(--pine);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.chapter {
+  border-top: 1px solid var(--rule);
+  --date: clamp(11rem, 17vw, 17rem);
+}
+.chapter:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.chapter h3 {
+  margin: 0;
+}
+.chapter button {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  align-items: baseline;
+  grid-template-columns: var(--date) 1fr auto;
+  padding: 1rem 0;
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
+  line-height: 1.2;
+}
+.chapter button span:first-child,
+.chapter small {
+  font: 1rem/1.5 system-ui;
+}
+.chapter small {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--pine);
+}
+.chapter button span:last-child {
+  color: var(--pine);
+  margin-left: 0.5rem;
+}
+.chapter-body {
+  margin-left: var(--date);
+  max-width: 60ch;
+  padding-bottom: 0.6rem;
+}
+.cv ul {
+  list-style: none;
+  padding: 0;
+}
+.cv li {
+  margin-bottom: 0.8rem;
+}
+@media (max-width: 850px) {
+  .cv-intro,
+  .cv-layout {
+    display: block;
+  }
+  .cv h1 {
+    margin-bottom: 1rem;
+  }
+  .cv nav {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-bottom: 2rem;
+  }
+  .cv nav a,
+  .cv nav a:last-child {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .chapter button {
+    grid-template-columns: 1fr auto;
+  }
+  .chapter button span:first-child {
+    grid-column: 1/-1;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+  .chapter-body {
+    margin: 0;
+  }
+}
+@media print {
+  header,
+  footer,
+  .cv nav,
+  .expand,
+  .chapter button span:last-child {
+    display: none;
+  }
+  .cv-layout,
+  .chapter-body[hidden] {
+    display: block;
+  }
+  .chapter {
+    break-inside: avoid;
+  }
+  .cv {
+    font-size: 11pt;
+  }
+}

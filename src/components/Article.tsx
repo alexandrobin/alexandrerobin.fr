@@ -12,10 +12,8 @@ import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 function Article({
   kind = "article",
-  about,
 }: {
   kind?: string;
-  about?: string;
 }) {
   const { slug } = useParams<{ slug: string }>();
   const [content, setContent] = useState<string>("");
@@ -117,13 +115,6 @@ function Article({
     ),
   };
 
-  if (about)
-    return (
-      <article className="article">
-        <h1>About</h1>
-        <ReactMarkdown>{about}</ReactMarkdown>
-      </article>
-    );
   if (loading) return <p>Loading…</p>;
   const entry = __CATALOG__.find(
     (item) => item.collection === kind && item.slug === slug,
