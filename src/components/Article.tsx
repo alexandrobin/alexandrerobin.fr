@@ -21,27 +21,56 @@ function renderLineWidget(source: string) {
 
   const values = fields.map(Number);
   if (!values.every(Number.isFinite)) return null;
+  const kpi = template.content.querySelector("[data-kpi]");
+  const title = canvas?.getAttribute("aria-label") || kpi?.getAttribute("data-kpi") || "Line chart";
+  return <LineChart labels={labels} values={values} title={title} heading={kpi?.getAttribute("data-kpi") || title} summary={kpi?.textContent} note={kpi?.getAttribute("data-note")} />;
+}
+
+function LineChart({ labels, values, title, heading, summary, note }: {
+  labels: string[]; values: number[]; title: string; heading: string;
+  summary?: string | null; note?: string | null;
+}) {
+  const [active, setActive] = useState<number | null>(null);
   const min = Math.min(0, ...values);
   const max = Math.max(0, ...values);
   const y = (value: number) => 144 - (value - min) / (max - min || 1) * 124;
   const points = values.map((value, i) => `${64 + i / (values.length - 1) * 428},${y(value)}`);
-  const kpi = template.content.querySelector("[data-kpi]");
-  const title = canvas?.getAttribute("aria-label") || kpi?.getAttribute("data-kpi") || "Line chart";
+  const step = 428 / (labels.length - 1);
+  const x = (index: number) => 64 + step * index;
   return (
-    <figure>
-      <figcaption><strong>{kpi?.getAttribute("data-kpi") || title}</strong> {kpi?.textContent}</figcaption>
-      <svg viewBox="0 0 520 176" width="100%" role="img" aria-label={title}>
-        {[...new Set([min, max])].map(value => (
+    <figure className="line-chart">
+      <figcaption>{heading}<strong>{summary}</strong></figcaption>
+      <svg viewBox="0 -22 520 198" width="100%" role="group" aria-label={title} onPointerLeave={() => setActive(null)}>
+        {[...new Set([min, (min + max) / 2, max])].map(value => (
           <g key={value}>
             <line x1="64" x2="492" y1={y(value)} y2={y(value)} stroke="currentColor" opacity=".25" />
             <text x="58" y={y(value) + 4} textAnchor="end" fill="currentColor">{value.toLocaleString("en-US")}</text>
           </g>
         ))}
-        <polyline points={points.join(" ")} fill="none" stroke="currentColor" strokeWidth="3" />
+        <polygon points={`64,144 ${points.join(" ")} 492,144`} fill="var(--pine)" opacity=".08" />
+        <polyline points={points.join(" ")} fill="none" stroke="var(--pine)" strokeWidth="2.5" strokeLinejoin="round" />
         <text x="64" y="168" fill="currentColor">{labels[0]}</text>
         <text x="492" y="168" textAnchor="end" fill="currentColor">{labels.at(-1)}</text>
+        {labels.map((label, i) => (
+          <g key={i}>
+            <circle cx={x(i)} cy={y(values[i])} r={active === i ? 5 : 2.5} fill="var(--pine)" />
+            <rect x={x(i) - step / 2} width={step} y="14" height="135" fill="transparent"
+              tabIndex={0} role="img" aria-label={label + ": " + values[i].toLocaleString("en-US")}
+              onPointerEnter={() => setActive(i)} onPointerDown={() => setActive(i)}
+              onFocus={() => setActive(i)} onBlur={() => setActive(null)} />
+          </g>
+        ))}
+        {active !== null && (
+          <g pointerEvents="none" aria-hidden="true">
+            <line x1={x(active)} x2={x(active)} y1="8" y2={y(values[active]) - 5} stroke="var(--pine)" strokeDasharray="2 3" />
+            <g transform={`translate(${Math.min(458, Math.max(62, x(active)))},-21)`}>
+              <rect x="-62" width="124" height="27" rx="4" fill="var(--ink)" />
+              <text y="18" textAnchor="middle" style={{ fill: "var(--paper)" }}>{labels[active]} · {values[active].toLocaleString("en-US")}</text>
+            </g>
+          </g>
+        )}
       </svg>
-      <small>{kpi?.getAttribute("data-note")}</small>
+      <small>{note}</small>
       <details>
         <summary>View chart data</summary>
         <table><tbody>{labels.map((label, i) => (
