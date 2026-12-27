@@ -10,6 +10,48 @@ import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
+function renderLineWidget(source: string) {
+  const template = document.createElement("template");
+  template.innerHTML = source;
+  const canvas = template.content.querySelector('canvas[data-chart="line"]');
+  const labels = canvas?.getAttribute("data-labels")?.split(",").map(label => label.trim());
+  const fields = canvas?.getAttribute("data-values")?.split(",");
+  if (!labels || !fields || labels.length < 2 || labels.length !== fields.length ||
+      labels.some(label => !label) || fields.some(field => !field.trim())) return null;
+
+  const values = fields.map(Number);
+  if (!values.every(Number.isFinite)) return null;
+  const min = Math.min(0, ...values);
+  const max = Math.max(0, ...values);
+  const y = (value: number) => 144 - (value - min) / (max - min || 1) * 124;
+  const points = values.map((value, i) => `${64 + i / (values.length - 1) * 428},${y(value)}`);
+  const kpi = template.content.querySelector("[data-kpi]");
+  const title = canvas?.getAttribute("aria-label") || kpi?.getAttribute("data-kpi") || "Line chart";
+  return (
+    <figure>
+      <figcaption><strong>{kpi?.getAttribute("data-kpi") || title}</strong> {kpi?.textContent}</figcaption>
+      <svg viewBox="0 0 520 176" width="100%" role="img" aria-label={title}>
+        {[...new Set([min, max])].map(value => (
+          <g key={value}>
+            <line x1="64" x2="492" y1={y(value)} y2={y(value)} stroke="currentColor" opacity=".25" />
+            <text x="58" y={y(value) + 4} textAnchor="end" fill="currentColor">{value.toLocaleString("en-US")}</text>
+          </g>
+        ))}
+        <polyline points={points.join(" ")} fill="none" stroke="currentColor" strokeWidth="3" />
+        <text x="64" y="168" fill="currentColor">{labels[0]}</text>
+        <text x="492" y="168" textAnchor="end" fill="currentColor">{labels.at(-1)}</text>
+      </svg>
+      <small>{kpi?.getAttribute("data-note")}</small>
+      <details>
+        <summary>View chart data</summary>
+        <table><tbody>{labels.map((label, i) => (
+          <tr key={i}><th scope="row">{label}</th><td>{values[i].toLocaleString("en-US")}</td></tr>
+        ))}</tbody></table>
+      </details>
+    </figure>
+  );
+}
+
 function Article({
   kind = "article",
 }: {
@@ -89,6 +131,11 @@ function Article({
       const className = codeProps?.className || "";
       const codeString = String(codeProps?.children ?? "").replace(/\n$/, "");
       const match = /language-(\w+)/.exec(className);
+
+      if (className.split(/\s+/).includes("language-claudian-widget")) {
+        const chart = renderLineWidget(codeString);
+        if (chart) return chart;
+      }
 
       if (match) {
         return (
