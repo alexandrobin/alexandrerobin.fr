@@ -1,17 +1,16 @@
 ---
-status: published
-featured: true
-featured_order: 1
-short_title: Building an HR Slack bot
+status: "published"
+title: "How I built an HR Slack Bot with Node and Botkit"
+date: "2018-09-18"
+excerpt: "I walk through how I built an HR Slack bot using Node.js, Botkit, and Express to automate onboarding, reminders, and more."
+featured: false
+short_title: "Building an HR Slack bot"
+image: "https://alexandrerobin.fr/assets/hrbot_main.jpeg"
 topics: ["Building products"]
-title: How I built an HR Slack Bot with Node and Botkit
-date: 2018-09-18
-image: https://alexandrerobin.fr/assets/hrbot_main.jpeg
-excerpt: I walk through how I built an HR Slack bot using Node.js, Botkit, and Express to automate onboarding, reminders, and more.
 ---
 
 # How I built an HR Slack Bot with Node and Botkit
-  ![How I built an HR Slack Bot with Node and Botkit](/assets/hrbot_main.jpeg)
+  ![How I built an HR Slack Bot with Node and Botkit](https://alexandrerobin.fr/assets/hrbot_main.jpeg)
 
 By Alexandre Robin
 
@@ -23,7 +22,7 @@ I read a lot about bots on Slack and Messenger, and used some of them in my dail
 
 That’s why I decided to work on my own bot.
 
-![Image](/assets/me_starting_work.png) _Me starting to work_
+![Image](https://alexandrerobin.fr/assets/me_starting_work.png) _Me starting to work_
 
 ### My Goals
 
@@ -203,7 +202,7 @@ controller.on('rtm_close', function(bot) {
 
 #### Unlocking the first case: react to the events happening on Slack
 
-![Image](/assets/robot_pepper.jpeg)
+![Image](https://alexandrerobin.fr/assets/robot_pepper.jpeg)
 
 When you give the right permissions to your app, every time a message is sent on a channel, Slacks sends a request to your server with some information — the channel ID, the user, the timestamp and most importantly, the content of the message.
 
@@ -232,7 +231,7 @@ Once Slack is informed of this route via the Event Subscriptions page of your Sl
 
 Here is a (simple) schema to explain the process behind it:
 
-![Image](/assets/hrbot_flowchart.png)
+![Image](https://alexandrerobin.fr/assets/hrbot_flowchart.png)
 
 1- SLACK « Here is a JSON file with the latest event on your Slack Channel »
 
@@ -264,7 +263,7 @@ Now, we have to let our imagination do the work and find some fun features to cr
 
 #### Second Case: initiate a conversation with your bot
 
-![Image](/assets/hrbot_final.jpeg)
+![Image](https://alexandrerobin.fr/assets/hrbot_final.jpeg)
 
 For this feature, I wanted my bot to react to events which were not initiated on Slack. For example, do a daily routine. If it’s someone’s anniversary in the company, send them a survey asking their feelings about their first months/weeks.
 

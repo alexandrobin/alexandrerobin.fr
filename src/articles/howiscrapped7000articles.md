@@ -1,13 +1,16 @@
 ---
-status: published
+status: "published"
+title: "How I Scraped 7000 Articles From a Newspaper Website Using Node"
+date: "2017-12-20"
+excerpt: "I explain how I built a Node.js scraper to collect and structure over 7,000 newspaper articles behind a paywall."
+featured: true
+featured_order: 3
+image: "https://alexandrerobin.fr/assets/7000articles_main.jpeg"
 topics: ["Data collection"]
-title: How I Scraped 7000 Articles From a Newspaper Website Using Node
-date: 2017-12-20
-image: https://alexandrerobin.fr/assets/7000articles_main.jpeg
-excerpt: I explain how I built a Node.js scraper to collect and structure over 7,000 newspaper articles behind a paywall.
 ---
+
 # How I Scraped 7000 Articles From a Newspaper Website Using Node
-  ![How I Scraped 7000 Articles From a Newspaper Website Using Node](/assets/7000articles_main.jpeg)
+  ![How I Scraped 7000 Articles From a Newspaper Website Using Node](https://alexandrerobin.fr/assets/7000articles_main.jpeg)
 
 By Alexandre Robin
 
@@ -17,7 +20,7 @@ My girlfriend is writing a paper about the perception of French Hip-Hop music th
 
 **Problem**: there have been more than **7,000 articles** talking about hip-hop music since the 80s.
 
-![Image](/assets/girlfriend_reaction.jpeg) 
+![Image](https://alexandrerobin.fr/assets/girlfriend_reaction.jpeg) 
 
 _My girlfriend’s reaction — Memegenerator.net_
 
@@ -40,7 +43,7 @@ Be sure you have all of it in your package.json, and everything should be fine :
 **What did I want?**  
 In the end, I wanted to have an Excel file organized like this :
 
-![Image](/assets/my_goal.jpeg) 
+![Image](https://alexandrerobin.fr/assets/my_goal.jpeg) 
 
 _My Goal_
 
@@ -168,7 +171,7 @@ I was just lacking the content…
 
 “Okay, I just have to use the same code and run it for the 7000 URLs I have to get the content !”
 
-![Image](/assets/image_credit_gemma.jpeg) 
+![Image](https://alexandrerobin.fr/assets/image_credit_gemma.jpeg) 
 
 _Image Credit : Gemma Correll_
 
@@ -189,13 +192,13 @@ I just needed to find out how the website sends the password and the username to
 
 Here is the authentication page of LeMonde.fr (As this is a French platform, I have translated some words to help you understand):
 
-![Image](/assets/screenshot_lemonde.png) 
+![Image](https://alexandrerobin.fr/assets/screenshot_lemonde.png) 
 
 _Screenshot of lemonde.fr_
 
 Now, what’s going on when we try to login ?
 
-![Image](/assets/login_gif.gif)
+![Image](https://alexandrerobin.fr/assets/login_gif.gif)
 
 Did you see that? I clicked on “Login” and lemonde.fr sends a POST request with a simple form containing five bits of information:
 
@@ -209,7 +212,7 @@ We already know four bits of info out of five. We just have to find from where t
 
 Fortunately, lemonde.fr is nice to us ☺️:
 
-![Image](/assets/connection_token.png)
+![Image](https://alexandrerobin.fr/assets/connection_token.png)
 
 The connection token is automatically generated in a hidden input when you load the page for the first time. You just have to know it and get it before trying to log in.
 
@@ -217,7 +220,7 @@ Well we are now ready to move on to step 3!
 
 #### Step three: Gotta catch ’em all!
 
-![Image](/assets/gotta_catch_em_all.gif)
+![Image](https://alexandrerobin.fr/assets/gotta_catch_em_all.gif)
 
 _Credit : Giphy.com_
 
@@ -411,7 +414,7 @@ fs.writeFileSync('output.csv', JSONtoCSV(json))
 
 And that is it. I can import my ‘output.csv’ file into Excel and I have what I wanted : 7,000+ rows filled with articles from LeMonde.fr
 
-![Image](/assets/mission_accomplished.png) 
+![Image](https://alexandrerobin.fr/assets/mission_accomplished.png) 
 _Mission accomplished_
 
 Do you want to know the best part? I am pretty sure this logic is easily reusable for all the newspaper websites in the world!
