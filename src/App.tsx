@@ -14,11 +14,7 @@ export function Entries({
       {entries.map((entry) => (
         <li key={entry.href}>
           <a href={entry.href}>
-            {compact && entry.slug === "HRbot"
-              ? "Building an HR Slack bot"
-              : compact && entry.slug === "howibuiltthiswebsite"
-                ? "How I built this website"
-                : entry.title}
+            {compact && entry.shortTitle ? entry.shortTitle : entry.title}
           </a>
           <time dateTime={entry.date}>
             {compact ? entry.date.slice(0, 4) : entry.date}
@@ -67,9 +63,11 @@ export function Collection({ kind }: { kind: string }) {
 }
 
 export default function App() {
-  const picks = ["HRbot", "howibuiltthiswebsite"].flatMap((slug) =>
-    __CATALOG__.filter((e) => e.collection === "article" && e.slug === slug),
-  );
+  // Stable sort preserves the catalog's newest-first order for ties.
+  const picks = __CATALOG__
+    .filter((entry) => entry.collection === "article" && entry.featured)
+    .sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity))
+    .slice(0, 4);
   return (
     <>
       <section className="intro">
@@ -82,10 +80,12 @@ export default function App() {
           Read my writing ↗
         </a>
       </section>
-      <section className="selected">
-        <h2>Selected writing</h2>
-        <Entries compact entries={picks} />
-      </section>
+      {picks.length > 0 && (
+        <section className="selected">
+          <h2>Selected writing</h2>
+          <Entries compact entries={picks} />
+        </section>
+      )}
     </>
   );
 }

@@ -32,3 +32,17 @@ Ouvrir une PR vers main. Attendre la CI et l’accord d’Alexandre avant fusion
 ## CV en une page
 
 Le lien Download CV (PDF) reprend les expériences, la formation et les liens d’articles de src/pages/about.md. Le PDF est généré au démarrage de npm run dev et à chaque build. Relancer le serveur après modification pour actualiser le PDF local. Le build refuse une seconde page A4. Ne pas ajouter de CV privé dans public.
+## Sélection de l’accueil
+
+Dans Obsidian, ajouter ces propriétés facultatives puis réimporter la note publiée :
+
+    featured: true
+    featured_order: 1
+    short_title: Building an HR Slack bot
+
+Utiliser une case à cocher, un nombre entier positif et du texte, respectivement.
+Les quatre premiers articles cochés sont affichés par rang croissant, puis sans rang.
+À rang égal, le plus récent passe en premier. Sans titre court, le titre complet reste visible.
+Décocher pour retirer un article de la sélection sans le retirer d’Insights.
+Sans article coché, la section disparaît. Mettre à jour le module local avant le premier import.
+

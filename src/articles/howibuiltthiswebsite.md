@@ -1,5 +1,8 @@
 ---
 status: published
+featured: true
+featured_order: 2
+short_title: How I built this website
 topics: ["Building products"]
 title: How I Built My Personal Website with React, Vite, and TypeScript
 date: 2025-12-26

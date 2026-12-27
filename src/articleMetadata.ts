@@ -15,5 +15,14 @@ export function readArticleMetadata(content: string) {
     if (!title) throw new Error('Missing article title')
     const topics: unknown = JSON.parse(fields.get('topics') || '[]')
     if (!Array.isArray(topics) || !topics.every(tag => typeof tag === 'string')) throw new Error('Invalid topics')
-    return { title, status: scalar('status'), updated: scalar('updated'), excerpt: scalar('excerpt'), date: scalar('date'), image: scalar('image'), topics }
+    const order = scalar('featured_order').trim()
+    const featuredOrder = order ? Number(order) : undefined
+    if (featuredOrder !== undefined && (!Number.isSafeInteger(featuredOrder) || featuredOrder < 1)) {
+        throw new Error('featured_order must be a positive integer')
+    }
+    return {
+        title, status: scalar('status'), updated: scalar('updated'),
+        excerpt: scalar('excerpt'), date: scalar('date'), image: scalar('image'), topics,
+        featured: scalar('featured') === 'true', featuredOrder, shortTitle: scalar('short_title').trim()
+    }
 }

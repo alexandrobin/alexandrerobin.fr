@@ -48,6 +48,20 @@ async function generate(app, note) {
         return origin + '/assets/posts/' + name;
     }
     const meta = { status: 'published', title: data.title, date, excerpt: data.excerpt };
+    if (data.featured != null) {
+        if (typeof data.featured !== 'boolean') throw new Error('featured doit être une case à cocher.');
+        meta.featured = data.featured;
+    }
+    if (data.featured_order != null && data.featured_order !== '') {
+        if (!Number.isSafeInteger(data.featured_order) || data.featured_order < 1) {
+            throw new Error('featured_order doit être un entier positif.');
+        }
+        meta.featured_order = data.featured_order;
+    }
+    if (data.short_title != null) {
+        if (typeof data.short_title !== 'string') throw new Error('short_title doit être du texte.');
+        meta.short_title = data.short_title.trim();
+    }
     if (data.image) meta.image = await imageUrl(String(data.image).replace(/^!?\[\[(.*?)\]\]$/, '$1'));
     if (data.topics?.length) {
         const topics = Array.isArray(data.topics) ? data.topics : [data.topics];
