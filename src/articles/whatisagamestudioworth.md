@@ -12,7 +12,6 @@ image: "https://alexandrerobin.fr/assets/posts/a787b17df526da0039cb8be6f6792d446
 
 ![alexandre-juca-rL61zw9ZBwI-unsplash.jpg](https://alexandrerobin.fr/assets/posts/a787b17df526da0039cb8be6f6792d4468ff83c1dd76d091fade51a5fba243df.jpg)
 
-# If Anyone Can Make a Game, What Is a Game Studio Worth?
 
 Imagine you’re a kid again. You spend your chore money on rocket parts, build a rocket and watch it wobble off the launchpad. Should you have bought better fins?
 
