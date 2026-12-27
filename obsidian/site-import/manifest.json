@@ -1,0 +1,9 @@
+{
+  "id": "site-import",
+  "name": "Importer sur alexandrerobin.fr",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Exporte la note active et ses images vers le dépôt local.",
+  "author": "Alexandre Robin",
+  "isDesktopOnly": true
+}

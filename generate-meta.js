@@ -1,3 +1,4 @@
+import { readArticleMetadata as parseFrontmatter } from './src/articleMetadata.ts';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -7,26 +8,6 @@ const __dirname = path.dirname(__filename);
 
 const articlesDir = path.join(__dirname, 'src', 'articles');
 const distDir = path.join(__dirname, 'dist', 'article');
-
-// Parse frontmatter from markdown
-function parseFrontmatter(content) {
-    const match = content.replaceAll('\r\n', '\n').match(/^---\n([\s\S]*?)\n---/);
-    if (!match) throw new Error("Missing article frontmatter");
-    
-    const frontmatter = match[1];
-    const titleMatch = frontmatter.match(/title:\s*(.+)/);
-    if (!titleMatch) throw new Error("Missing article title");
-    const excerptMatch = frontmatter.match(/excerpt:\s*(.+)/);
-    const dateMatch = frontmatter.match(/date:\s*(.+)/);
-    const imageMatch = frontmatter.match(/image:\s*(.+)/);
-    
-    return {
-        title: titleMatch ? titleMatch[1].trim() : 'Article',
-        excerpt: excerptMatch ? excerptMatch[1].trim() : '',
-        date: dateMatch ? dateMatch[1].trim() : '',
-        image: imageMatch ? imageMatch[1].trim() : null
-    };
-}
 
 function escapeHTML(value) {
     return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');

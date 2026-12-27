@@ -55,3 +55,40 @@ l’accueil, le chargement direct d’un article et le retour à l’accueil.
 GitHub Actions vérifie les pull requests vers `main`. Un push sur `main`
 ou un lancement manuel depuis cette branche publie `dist/` sur GitHub Pages.
 Ne pas modifier `dist/` à la main. Suivre le déploiement dans l’onglet Actions.
+
+### Importer une note Obsidian (Mac)
+
+Le module local [site-import](./obsidian/site-import) ajoute la commande **Importer la note active**.
+Pour installer ou mettre à jour le module, depuis la racine du dépôt :
+
+```sh
+plugin="$HOME/Documents/Obsidian Vault/.obsidian/plugins/site-import"
+mkdir -p "$plugin"
+cp obsidian/site-import/{main.js,manifest.json} "$plugin/"
+```
+
+Recharge Obsidian puis active **Importer sur alexandrerobin.fr** dans les extensions communautaires.
+Ouvre une note Markdown dans Posts, puis lance la commande depuis la palette.
+Exemple de propriétés :
+
+```yaml
+---
+title: "Writing with Obsidian"
+excerpt: "How I prepare an article for my website."
+path: writing-with-obsidian
+status: draft
+published: 2026-12-27
+topics: [Obsidian, Markdown]
+image: "[[cover.png]]"
+---
+```
+
+Le champ published est la date éditoriale (AAAA-MM-JJ), pas un déclencheur.
+Les statuts draft et published permettent l’import ; idea est ignoré avec un message.
+Les champs categories, author, created, status et url ne sont pas exportés.
+Si url est renseigné, il doit correspondre au path (casse comprise).
+L’image de couverture accepte une URL HTTP(S), un chemin /assets/ du site ou une image du coffre.
+Les images intégrées sont copiées au besoin. Les liens ordinaires doivent déjà être des liens publics.
+Relancer la commande remplace le Markdown local de même path ; édite donc la source dans Obsidian.
+L’import ne crée pas de commit et ne modifie ni le statut ni l’URL de la note.
+La publication reste une étape Git distincte.
